@@ -1,2 +1,0 @@
-# Popupklikwin
-POP UP KLIKWIN
