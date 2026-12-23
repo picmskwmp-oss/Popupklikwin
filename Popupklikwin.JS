@@ -1,237 +1,178 @@
-
 (function () {
     "use strict";
 
-    /* =========================
-       PENGATURAN GAMBAR
-    ========================= */
+    const IMAGE = "https://plcl.me/images/KwveR.jpg";
+    const LIVECHAT = "https://linkshortener.live/livechatmaupoker";
+    const TELEGRAM = "https://linkshortener.live/teleofficial-klikwin88";
 
-    const IMG = [
-        "https://plcl.me/images/KwveR.jpg"
-    ];
+    function showPopup() {
 
-    function createPopup(config = {}) {
-
-        /* =========================
-           PENGATURAN LINK
-        ========================= */
-
-        const LIVECHAT_URL = config.btn1 ||
-            "https://linkshortener.live/livechatmaupoker";
-
-        const TELEGRAM_URL = config.btn2 ||
-            "https://linkshortener.live/teleofficial-klikwin88";
-
-        const SLIDES = Array.isArray(config.slides) && config.slides.length
-            ? config.slides
-            : IMG;
-
-        /* MENCEGAH POPUP GANDA */
         if (document.getElementById("popup_final")) return;
 
-        if (!document.body) {
-            document.addEventListener("DOMContentLoaded", () => {
-                createPopup(config);
-            }, { once: true });
-            return;
-        }
+        const style = document.createElement("style");
 
-        /* =========================
-           CSS POPUP
-        ========================= */
+        style.textContent = `
+            #popup_final {
+                position: fixed !important;
+                inset: 0 !important;
+                z-index: 2147483647 !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background: rgba(0,0,0,.8);
+                padding: 12px;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
 
-        if (!document.getElementById("popup_final_style")) {
+            #popup_final .pf-card {
+                width: 490px;
+                max-width: 100%;
+                max-height: 95vh;
+                overflow: auto;
+                background: #04190d;
+                border: 1px solid #169c48;
+                border-radius: 16px;
+                box-shadow: 0 0 25px rgba(0,200,80,.4);
+                animation: pfShow .3s ease;
+            }
 
-            const style = document.createElement("style");
-            style.id = "popup_final_style";
+            #popup_final .pf-image {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
 
-            style.textContent = `
+            #popup_final .pf-footer {
+                padding: 12px 10px 15px;
+                background: radial-gradient(
+                    ellipse at center,
+                    #103b22,
+                    #04190d
+                );
+            }
 
-                #popup_final {
-                    position: fixed !important;
-                    inset: 0 !important;
-                    z-index: 2147483647 !important;
-                    display: flex !important;
-                    align-items: center !important;
-                    justify-content: center !important;
-                    background: rgba(0,0,0,.80);
-                    backdrop-filter: blur(4px);
-                    font-family: Arial, sans-serif;
-                    padding: 12px;
-                    box-sizing: border-box;
+            #popup_final .pf-row {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            #popup_final .pf-btn {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                width: 185px;
+                max-width: 48%;
+                min-height: 50px;
+                padding: 10px 5px;
+                margin: 0;
+
+                background: linear-gradient(
+                    180deg,
+                    #2adf72 0%,
+                    #078d3b 45%,
+                    #002714 100%
+                ) !important;
+
+                border: 1.5px solid #9bfac0;
+                border-radius: 18px;
+                color: #fff !important;
+                font-family: Arial, sans-serif;
+                font-size: 15px;
+                font-weight: 900;
+                text-align: center;
+                text-decoration: none !important;
+                cursor: pointer;
+                line-height: 1.2;
+
+                box-shadow:
+                    0 0 14px rgba(18,222,97,.65),
+                    inset 0 1px 5px rgba(255,255,255,.4);
+
+                text-shadow: 0 2px 3px rgba(0,0,0,.5);
+                transition: .2s ease;
+            }
+
+            #popup_final .pf-btn:hover {
+                filter: brightness(1.2);
+            }
+
+            #popup_final .pf-btn:active {
+                transform: scale(.96);
+            }
+
+            #popup_final .pf-bottom {
+                display: flex;
+                justify-content: center;
+                margin-top: 12px;
+            }
+
+            #popup_final .pf-ok {
+                width: 150px;
+                font-size: 19px;
+            }
+
+            @keyframes pfShow {
+                from {
+                    opacity: 0;
+                    transform: scale(.85);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+
+            @media (max-width: 480px) {
+                #popup_final .pf-btn {
+                    font-size: 13px;
+                    min-height: 46px;
+                    border-radius: 15px;
                 }
 
-                #popup_final .popup-card {
-                    width: 490px;
-                    max-width: 100%;
-                    max-height: 94vh;
-                    overflow: auto;
-                    background: #04190d;
-                    border: 1px solid #169c48;
-                    border-radius: 16px;
-                    box-shadow:
-                        0 0 25px rgba(0,200,80,.35),
-                        0 10px 40px rgba(0,0,0,.6);
-                    animation: popupFinalShow .3s ease;
+                #popup_final .pf-ok {
+                    width: 140px;
+                    font-size: 18px;
                 }
+            }
+        `;
 
-                #popup_final .popup-banner {
-                    width: 100%;
-                    display: block;
-                    overflow: hidden;
-                }
+        style.id = "popup_final_style";
 
-                #popup_final .popup-banner img {
-                    display: block;
-                    width: 100%;
-                    height: auto;
-                    object-fit: contain;
-                }
+        const oldStyle = document.getElementById("popup_final_style");
 
-                #popup_final .popup-footer {
-                    padding: 12px 15px 15px;
-                    background: radial-gradient(
-                        ellipse at center,
-                        #103b22,
-                        #04190d 80%
-                    );
-                }
+        if (oldStyle) oldStyle.remove();
 
-                #popup_final .popup-buttons {
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    gap: 10px;
-                }
+        document.head.appendChild(style);
 
-                #popup_final .popup-btn {
-                    box-sizing: border-box;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
+        const popup = document.createElement("div");
 
-                    width: 185px;
-                    max-width: 48%;
-                    min-height: 52px;
-                    padding: 10px 5px;
+        popup.id = "popup_final";
 
-                    border: 1.5px solid #9bfac0;
-                    border-radius: 18px;
+        popup.innerHTML = `
+            <div class="pf-card">
 
-                    background: linear-gradient(
-                        180deg,
-                        #2adf72 0%,
-                        #078d3b 45%,
-                        #002714 100%
-                    );
+                <img
+                    class="pf-image"
+                    src="${IMAGE}"
+                    alt="Banner Popup"
+                >
 
-                    color: #ffffff !important;
-                    font-family: Arial, sans-serif;
-                    font-size: 15px;
-                    font-weight: 900;
-                    line-height: 1.2;
-                    text-align: center;
-                    text-decoration: none !important;
-                    cursor: pointer;
+                <div class="pf-footer">
 
-                    text-shadow:
-                        0 2px 3px rgba(0,0,0,.5);
+                    <div class="pf-row">
 
-                    box-shadow:
-                        0 0 14px rgba(18,222,97,.65),
-                        inset 0 1px 5px rgba(255,255,255,.4);
-
-                    transition: .2s ease;
-                }
-
-                #popup_final .popup-btn:hover {
-                    filter: brightness(1.2);
-                    box-shadow:
-                        0 0 22px rgba(18,222,97,.9);
-                }
-
-                #popup_final .popup-btn:active {
-                    transform: scale(.96);
-                }
-
-                #popup_final .popup-bottom {
-                    display: flex;
-                    justify-content: center;
-                    margin-top: 11px;
-                }
-
-                #popup_final .popup-ok {
-                    width: 150px;
-                    font-size: 19px;
-                }
-
-                @keyframes popupFinalShow {
-                    from {
-                        opacity: 0;
-                        transform: scale(.85);
-                    }
-
-                    to {
-                        opacity: 1;
-                        transform: scale(1);
-                    }
-                }
-
-                /* TAMPILAN MOBILE */
-
-                @media (max-width: 480px) {
-
-                    #popup_final .popup-card {
-                        max-width: 100%;
-                    }
-
-                    #popup_final .popup-btn {
-                        font-size: 13px;
-                        min-height: 48px;
-                        border-radius: 15px;
-                    }
-
-                    #popup_final .popup-ok {
-                        width: 140px;
-                        font-size: 18px;
-                    }
-
-                    #popup_final .popup-footer {
-                        padding: 12px 10px 15px;
-                    }
-                }
-
-            `;
-
-            document.head.appendChild(style);
-        }
-
-        /* =========================
-           HTML POPUP
-        ========================= */
-
-        const wrap = document.createElement("div");
-        wrap.id = "popup_final";
-
-        wrap.innerHTML = `
-
-            <div class="popup-card">
-
-                <div class="popup-banner">
-                    <img alt="Banner Popup">
-                </div>
-
-                <div class="popup-footer">
-
-                    <div class="popup-buttons">
-
-                        <a class="popup-btn popup-livechat"
+                        <a class="pf-btn"
+                           href="${LIVECHAT}"
                            target="_blank"
                            rel="noopener noreferrer">
                             Live Chat
                         </a>
 
-                        <a class="popup-btn popup-telegram"
+                        <a class="pf-btn"
+                           href="${TELEGRAM}"
                            target="_blank"
                            rel="noopener noreferrer">
                             Telegram Gacor
@@ -239,11 +180,11 @@
 
                     </div>
 
-                    <div class="popup-bottom">
+                    <div class="pf-bottom">
 
                         <button
                             type="button"
-                            class="popup-btn popup-ok">
+                            class="pf-btn pf-ok">
                             OK
                         </button>
 
@@ -252,94 +193,34 @@
                 </div>
 
             </div>
-
         `;
 
-        /* PASANG GAMBAR DAN LINK */
+        document.body.appendChild(popup);
 
-        const banner = wrap.querySelector("img");
+        popup.querySelector(".pf-ok").onclick = function () {
+            popup.remove();
+        };
 
-        banner.src = SLIDES[0];
-
-        wrap.querySelector(".popup-livechat").href =
-            LIVECHAT_URL;
-
-        wrap.querySelector(".popup-telegram").href =
-            TELEGRAM_URL;
-
-        document.body.appendChild(wrap);
-
-        /* =========================
-           SLIDER GAMBAR
-        ========================= */
-
-        let index = 0;
-        let sliderTimer = null;
-
-        if (SLIDES.length > 1) {
-
-            sliderTimer = setInterval(() => {
-
-                index = (index + 1) % SLIDES.length;
-
-                banner.src = SLIDES[index];
-
-            }, 3000);
-
-        }
-
-        /* =========================
-           TOMBOL OK / TUTUP
-        ========================= */
-
-        function closePopup() {
-
-            if (sliderTimer !== null) {
-                clearInterval(sliderTimer);
-            }
-
-            wrap.remove();
-        }
-
-        wrap.querySelector(".popup-ok")
-            .addEventListener("click", closePopup);
+        console.log("[POPUP] Berhasil ditampilkan");
 
     }
 
-    /* =========================
-       GLOBAL ACCESS
-    ========================= */
+    function init() {
+
+        if (document.body && document.head) {
+            showPopup();
+        } else {
+            setTimeout(init, 100);
+        }
+
+    }
 
     window.PopupKW = {
-        init: createPopup
+        init: init
     };
 
-    /* =========================
-       AUTO POPUP
-    ========================= */
+    setTimeout(init, 800);
 
-    function startPopup() {
-
-        setTimeout(() => {
-
-            createPopup(window.popupConfig || {});
-
-        }, 800);
-
-    }
-
-    if (document.readyState === "loading") {
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            startPopup,
-            { once: true }
-        );
-
-    } else {
-
-        startPopup();
-
-    }
+    console.log("[POPUP] Script berhasil dimuat");
 
 })();
