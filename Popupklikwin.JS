@@ -1,6 +1,11 @@
 (() => {
 "use strict";
 
+(function () {
+  const IMG = [
+    "http://plcl.me/images/KwveR.jpg",
+  ];
+
 function createPopup(config = {}) {
 
 const BTN1_URL = config.btn1 || "https://example.com/wa";
